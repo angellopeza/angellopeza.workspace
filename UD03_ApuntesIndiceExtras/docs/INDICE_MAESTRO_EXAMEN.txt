@@ -1,0 +1,121 @@
+================================================================================
+ÍNDICE MAESTRO DE EXAMEN - UD3 POO Y RA3 (1.º DAM · IES NERVIÓN)
+================================================================================
+Formato:  - Qué resuelve -> Proyecto -> paquete.Clase.metodo(...)
+
+--------------------------------------------------------------------------------
+1. CLASE ENTIDAD (atributos, constructores sobrecargados, this, derivados)
+--------------------------------------------------------------------------------
+  - Videojuego (simulación examen)  -> UD03_Simulacro -> tipos.Videojuego
+  - Libro (guía comentada)          -> GuiaExamenUD3_POO -> tipos.Libro
+  - Cancion (pila 10 ejercicios)    -> Practica10EjerciciosUD3 -> tipos.Cancion
+  - Envio (kit 6 extras)            -> KitExamenUD3_Extras -> tipos.Envio
+  - Coche (manual profesor)         -> Unidad3ProyectoTaller -> modelo.Coche
+  - Plantilla equals/hashCode/toStr -> KitExamenUD3_Extras -> docs/PLANTILLA_equals_hashCode_toString.txt
+
+--------------------------------------------------------------------------------
+2. GESTIÓN BÁSICA DE LA LISTA (copia defensiva, buscar, agregar, contar)
+--------------------------------------------------------------------------------
+  - Copia defensiva getLista()      -> GuiaExamenUD3_POO -> tipos.Biblioteca.getLibros()
+                                    -> KitExamenUD3_Extras -> tipos.GestorEnvios.getEnvios()
+  - Buscar por código con break     -> UD03_Simulacro -> tipos.Ludoteca.buscarVideojuego(String)
+                                    -> GuiaExamenUD3_POO -> tipos.Biblioteca.buscarLibro(String)
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.buscarCancion(String)
+                                    -> KitExamenUD3_Extras -> tipos.GestorEnvios.buscarEnvio(String)
+  - Agregar sin null ni duplicados  -> UD03_Simulacro -> tipos.Ludoteca.agregarVideojuego(Videojuego)
+                                    -> GuiaExamenUD3_POO -> tipos.Biblioteca.agregarLibro(Libro)
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.agregarCancion(Cancion)
+                                    -> KitExamenUD3_Extras -> tipos.GestorEnvios.agregarEnvio(Envio)
+  - Buscar índice (for clásico)     -> GuiaExamenUD3_POO -> tipos.Biblioteca.buscarIndicePorTitulo(String)
+  - Contar elementos                -> Cualquier contenedora (contarLibros / contarEnvios / contarCanciones)
+
+--------------------------------------------------------------------------------
+3. ELIMINAR DE UN ARRAYLIST RECORRIENDO (NUNCA dentro de un for-each)
+--------------------------------------------------------------------------------
+  - Eliminar 1 elemento (for + break)
+      -> GuiaExamenUD3_POO -> tipos.Biblioteca.eliminarLibro(String isbn)
+      -> Practica10EjerciciosUD3 -> tipos.Playlist.eliminarCancion(String codigo)
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.eliminarEnvioPorCodigo(String codigo)
+  - Eliminar VARIOS elementos (for HACIA ATRÁS, sin break) [NUEVO]
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.eliminarEntregados()
+  - Eliminar usando remove(obj) tras buscar fuera del bucle
+      -> Manual del profesor (Taller) -> modelo.Taller.eliminarCoche(String matricula)
+
+--------------------------------------------------------------------------------
+4. FILTRADOS, ACUMULADORES, MEDIAS Y "EXISTE" (break temprano)
+--------------------------------------------------------------------------------
+  - Filtrar lista nueva (sin tocar la original)
+      -> UD03_Simulacro -> tipos.Ludoteca.obtenerPendientes()
+      -> GuiaExamenUD3_POO -> tipos.Biblioteca.obtenerDisponibles()
+      -> GuiaExamenUD3_POO -> tipos.Biblioteca.obtenerLibrosLargos(Integer)
+      -> Practica10EjerciciosUD3 -> tipos.Playlist.obtenerFavoritas()
+      -> Practica10EjerciciosUD3 -> tipos.Playlist.obtenerPorArtista(String)
+  - Acumulador (suma con bucle)     -> GuiaExamenUD3_POO -> tipos.Biblioteca.totalPaginas()
+  - Media (evitando / 0)            -> GuiaExamenUD3_POO -> tipos.Biblioteca.mediaPaginas()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.duracionMediaSegundos()
+  - "¿Existe alguno que...?" (break)-> GuiaExamenUD3_POO -> tipos.Biblioteca.existeLibroSinLeerConMasDe(Integer)
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.hayCancionDeMasDe(Integer)
+
+--------------------------------------------------------------------------------
+5. MÁXIMOS Y MÍNIMOS (simple y condicional con if exterior)
+--------------------------------------------------------------------------------
+  - Máximo simple                   -> UD03_Simulacro -> tipos.Ludoteca.masJugado()
+  - Mínimo simple                   -> GuiaExamenUD3_POO -> tipos.Biblioteca.libroConMenosPaginas()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.cancionMasCorta()
+  - Mínimo condicional (if externo) -> GuiaExamenUD3_POO -> tipos.Biblioteca.libroDisponibleMasCorto()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.cancionFavoritaMenosReproducida()
+
+--------------------------------------------------------------------------------
+6. DOBLE BUCLE: PAREJAS, DUPLICADOS Y VENTANAS FIJAS
+--------------------------------------------------------------------------------
+  - Parejas que suman objetivo      -> UD03_Simulacro -> tipos.Ludoteca.contarParejas(Integer)
+                                    -> GuiaExamenUD3_POO -> tipos.Biblioteca.contarParejasQueSuman(Integer)
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.contarParejasConDuracion(Integer)
+  - Detectar duplicados (doble corte con break + bandera !res) [NUEVO]
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.hayDestinosRepetidos()
+  - Mayor suma en ventana fija k [NUEVO]
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.mayorSumaCosteEnVentana(Integer k)
+
+--------------------------------------------------------------------------------
+7. RACHAS CONSECUTIVAS (1 bucle vs bucles anidados)
+--------------------------------------------------------------------------------
+  - Mayor racha (1 bucle, O(n))     -> UD03_Simulacro -> tipos.Ludoteca.mayorRachaCreciente()
+  - Mayor racha (bucles anidados)   -> GuiaExamenUD3_POO -> tipos.Biblioteca.mayorRachaCrecienteAnidada()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.mayorRachaReproduccionesCreciente()
+  - Mayor racha condicional anidada -> GuiaExamenUD3_POO -> tipos.Biblioteca.mayorRachaDisponiblesCreciente()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.mayorRachaFavoritasSinBajarDuracion()
+
+--------------------------------------------------------------------------------
+8. ORDEN, RUPTURAS Y COMPROBACIONES CON break [NUEVO]
+--------------------------------------------------------------------------------
+  - Comprobar orden estrictamente creciente (break al primer fallo) [NUEVO]
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.estaOrdenadoPorPesoAscendente()
+  - Comprobar casi creciente (<= 1 ruptura)
+      -> Manual del profesor (Taller) -> modelo.Taller.esCosteCasiCreciente()
+
+--------------------------------------------------------------------------------
+9. RECURSIVIDAD (sin bucles, con método auxiliar privado e índice i)
+--------------------------------------------------------------------------------
+  - Contar con condición            -> UD03_Simulacro -> tipos.Ludoteca.contarCompletadosRecursivo()
+  - Suma total                      -> GuiaExamenUD3_POO -> tipos.Biblioteca.sumarPaginasLeidasRecursivo()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.sumarDuracionTotalRecursivo()
+  - Suma condicional                -> Practica10EjerciciosUD3 -> tipos.Playlist.sumarReproduccionesFavoritasRecursivo()
+  - MÁXIMO recursivo (sin bucles) [NUEVO]
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.obtenerMayorCosteRecursivo()
+
+--------------------------------------------------------------------------------
+10. EJERCICIOS EN INGLÉS (for clásico mirando i-1 e i+1: i = 1; i < size - 1)
+--------------------------------------------------------------------------------
+  - Primer máximo local (pico)      -> UD03_Simulacro -> tipos.Ludoteca.firstLocalMaximum()
+  - Primer mínimo local (valle)     -> GuiaExamenUD3_POO -> tipos.Biblioteca.firstLocalMinimum()
+                                    -> Practica10EjerciciosUD3 -> tipos.Playlist.firstLocalMinimumByPlays()
+  - Meseta de 3 iguales seguidos [NUEVO]
+      -> KitExamenUD3_Extras -> tipos.GestorEnvios.hasPlateau()
+
+--------------------------------------------------------------------------------
+11. DOCUMENTOS DE APOYO DENTRO DE KitExamenUD3_Extras/docs/
+--------------------------------------------------------------------------------
+  - Teoria_Resumida_UD3_POO.pdf             -> Teoría resumida en 6 páginas limpias
+  - PLANTILLA_equals_hashCode_toString.txt  -> Plantilla segura copiar-pegar
+  - INDICE_MAESTRO_EXAMEN.txt               -> Este índice
+================================================================================

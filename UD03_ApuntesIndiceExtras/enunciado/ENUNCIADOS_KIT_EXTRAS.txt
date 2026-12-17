@@ -1,0 +1,54 @@
+================================================================================
+ENUNCIADOS - KitExamenUD3_Extras (Envio y GestorEnvios)
+================================================================================
+Normas: paquetes tipos (Envio, GestorEnvios) y test (TestKitExamen).
+Sin streams, sin lambdas, sin continue. Un único return final (salvo equals).
+Usar break siempre que se pueda detener un bucle antes.
+
+CLASE BASE: Envio (paquete tipos)
+Atributos privados: String codigo (final), String destino, Double pesoKg,
+Double coste, Boolean urgente y Boolean entregado.
+- Constructor completo y reducido (urgente = false, entregado = false) con this(...).
+- Getters de todos los atributos; setter solo para destino.
+- Métodos: marcarUrgente(), marcarEntregado(), getCosteConIva() (coste * 1.21),
+  getPesoGramos() (pesoKg * 1000.0).
+- Sobrescribe toString(), hashCode() y equals(Object obj) usando solo codigo.
+
+CLASE CONTENEDORA: GestorEnvios (paquete tipos)
+Atributos privados: String nombre (final) y List<Envio> envios (ArrayList).
+Incluye constructor, getNombre(), getEnvios() (copia defensiva), contarEnvios(),
+buscarEnvio(String codigo) con break y agregarEnvio(Envio) sin null ni duplicados.
+
+ACTIVIDAD INÉDITA 1 - Orden estricto ascendente (break temprano)
+public Boolean estaOrdenadoPorPesoAscendente()
+Devuelve true si cada envío pesa estrictamente más que el anterior (o si hay 0 o 1
+envíos). Al detectar el primer par que lo incumpla (<=), corta con break.
+
+ACTIVIDAD INÉDITA 2 - Máximo por recursividad (sin bucles)
+public Double obtenerMayorCosteRecursivo()
+Calcula el mayor coste de la lista obligatoriamente mediante recursividad y método
+auxiliar privado con índice int i. Si está vacía, devuelve 0.0.
+
+ACTIVIDAD INÉDITA 3 - Detectar destinos duplicados (doble bucle + doble corte)
+public Boolean hayDestinosRepetidos()
+Devuelve true si existen dos envíos distintos con el mismo destino (ignorando
+mayúsculas/minúsculas y espacios extremos). Detén ambos bucles en cuanto lo
+encuentres (j = i + 1, break en el interno y condición !res en el externo).
+
+ACTIVIDAD INÉDITA 4 - Mayor suma en ventana fija de k elementos
+public Double mayorSumaCosteEnVentana(Integer k)
+Devuelve la mayor suma de costes entre todos los tramos de k envíos consecutivos.
+Si k es null, <= 0 o > envios.size(), devuelve 0.0. No ordenes la lista.
+
+ACTIVIDAD INÉDITA 5 (ENGLISH) - Plateau detection
+public Boolean hasPlateau()
+Using a classic for loop (i = 1; i < envios.size() - 1; i++) and English local
+variable names, return true if three consecutive shipments have the exact same
+weight (pesoKg). Stop with break when found. Return false if fewer than 3 shipments.
+
+ACTIVIDAD 6 - Eliminar de un ArrayList recorriendo
+a) public Boolean eliminarEnvioPorCodigo(String codigo)
+   Elimina UN único envío usando for clásico hacia delante y break (nunca for-each).
+b) public Integer eliminarEntregados()
+   Elimina TODOS los envíos con entregado == true recorriendo HACIA ATRÁS
+   (desde envios.size() - 1 hasta 0, sin break) y devuelve cuántos se borraron.

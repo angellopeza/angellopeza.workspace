@@ -1,0 +1,99 @@
+================================================================================
+PLANTILLA SEGURA DE equals, hashCode Y toString (JAVA - UD3 POO)
+================================================================================
+
+REGLA DE ORO (NO TE EQUIVOQUES EN LA FIRMA):
+  [MAL]  public boolean equals(MiClase obj)  --> SOBRECARGA. ¡NO sobrescribe!
+                                                 contains(), indexOf() y remove(obj)
+                                                 NO funcionarán.
+  [BIEN] @Override
+         public boolean equals(Object obj)   --> SOBRESCRIBE Object.equals.
+                                                 Pon SIEMPRE @Override: si te equivocas
+                                                 en la firma, Eclipse te avisa en rojo.
+
+IMPORT NECESARIO (justo después de "package tipos;"):
+  import java.util.Objects;
+
+--------------------------------------------------------------------------------
+1) PLANTILLA CON 1 ATRIBUTO CLAVE (lo más habitual: codigo, isbn, matricula...)
+--------------------------------------------------------------------------------
+Sustituye "NombreClase" por el nombre de tu clase y "codigo" por tu atributo final.
+
+	@Override
+	public String toString() {
+		return "NombreClase [codigo=" + codigo + ", atributo2=" + atributo2
+				+ ", atributo3=" + atributo3 + "]";
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(codigo);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		// 1. Si apuntan al mismo objeto en memoria, son iguales.
+		if (this == obj) {
+			return true;
+		}
+		// 2. Ningún objeto real es igual a null.
+		if (obj == null) {
+			return false;
+		}
+		// 3. Si no son exactamente de la misma clase, no son iguales.
+		if (getClass() != obj.getClass()) {
+			return false;
+		}
+		// 4. Casting seguro a nuestra clase y comparación lógica con Objects.equals
+		//    (funciona aunque alguno de los dos campos fuera null).
+		NombreClase other = (NombreClase) obj;
+		return Objects.equals(this.codigo, other.codigo);
+	}
+
+--------------------------------------------------------------------------------
+2) PLANTILLA SI LA IGUALDAD DEPENDE DE 2 ATRIBUTOS (clave compuesta)
+--------------------------------------------------------------------------------
+Los MISMOS atributos deben ir en hashCode() y en equals(Object obj).
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(clave1, clave2);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (obj == null) {
+			return false;
+		}
+		if (getClass() != obj.getClass()) {
+			return false;
+		}
+		NombreClase other = (NombreClase) obj;
+		return Objects.equals(this.clave1, other.clave1)
+				&& Objects.equals(this.clave2, other.clave2);
+	}
+
+--------------------------------------------------------------------------------
+3) CÓMO GENERARLOS AUTOMÁTICAMENTE EN ECLIPSE (SIN ERRORES DE TECLADO)
+--------------------------------------------------------------------------------
+  - hashCode() y equals():
+      Clic derecho dentro de la clase -> Source -> Generate hashCode() and equals()...
+      Marca ÚNICAMENTE el atributo identificador (p. ej. codigo, isbn o matricula).
+  - toString():
+      Clic derecho dentro de la clase -> Source -> Generate toString()...
+      Marca todos los atributos básicos (no hace falta incluir propiedades derivadas).
+  - ¡Revisa siempre después que no se haya colado un atributo no deseado!
+
+--------------------------------------------------------------------------------
+4) RECORDATORIO RÁPIDO: == vs .equals()
+--------------------------------------------------------------------------------
+  - Tipos primitivos (int, double, boolean): usa ==
+  - String y wrappers (Integer, Double, Boolean): usa .equals(...) o Objects.equals(a, b)
+    * Cuidado con Integer: == solo acierta por caché entre -128 y 127; con 200 == 200 da FALSE.
+    * toString() SIEMPRE devuelve un String; NUNCA llames a System.out.println dentro.
+    * Nota sobre el "único return": en equals(Object obj) es totalmente estándar y
+      correcto usar los returns tempranos que genera Eclipse (igual que en el manual
+      del profesor y en UD03_Simulacro/src/tipos/Videojuego.java).
