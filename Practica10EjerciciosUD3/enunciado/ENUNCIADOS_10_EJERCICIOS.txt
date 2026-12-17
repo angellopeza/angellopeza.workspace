@@ -1,0 +1,59 @@
+================================================================================
+PILA DE 10 EJERCICIOS - PROGRAMACIÓN ORIENTADA A OBJETOS Y RA3 (Cancion / Playlist)
+================================================================================
+Normas generales:
+- Paquetes: tipos (Cancion y Playlist) y test (TestPractica10).
+- Sin streams, sin lambdas, sin continue. Un único return final por método.
+- Utiliza break siempre que puedas detener un bucle antes de tiempo.
+
+EJERCICIO 1 (Estructura básica de clase y objeto - Cancion)
+Crea la clase Cancion en tipos con los atributos privados: String codigo (final),
+String titulo, String artista, Integer duracionSegundos, Integer reproducciones y
+Boolean favorita. Incluye constructor completo y reducido (0 reproducciones, false)
+usando this(...), getters de todos los atributos, setters solo para titulo y artista,
+reproducir(), reproducirVarias(Integer veces) (solo > 0), marcarFavorita(),
+quitarFavorita(), getDuracionMinutos() y esLarga() (>= 240 s). Sobrescribe toString(),
+hashCode() y equals(Object obj) por codigo.
+
+EJERCICIO 2 (Gestión básica y break - Playlist)
+Crea la clase Playlist con String nombre (final) y List<Cancion> canciones.
+Implementa constructor, getNombre(), getCanciones() (copia defensiva),
+buscarCancion(String codigo) con equals y break, agregarCancion(Cancion) sin null
+ni duplicados, eliminarCancion(String codigo) con for clásico y break, y contarCanciones().
+
+EJERCICIO 3 (Consultas con bucles - Playlist)
+Implementa obtenerFavoritas(), obtenerPorArtista(String artista) (equalsIgnoreCase),
+duracionMediaSegundos() (0.0 si vacía), hayCancionDeMasDe(Integer segundos) con break,
+y contarParejasConDuracion(Integer objetivoSegundos) evitando parejas repetidas y
+auto-parejas.
+
+EJERCICIO 4 (Mínimo global - Playlist)
+Implementa cancionMasCorta() que devuelva la canción con menor duracionSegundos.
+Empate -> la primera registrada. Playlist vacía -> null.
+
+EJERCICIO 5 (Mínimo condicional - Playlist)
+Implementa cancionFavoritaMenosReproducida() que devuelva la canción marcada como
+favorita con menor número de reproducciones. Si no hay favoritas o está vacía -> null.
+
+EJERCICIO 6 (Recursividad suma total con auxiliar - Playlist)
+Implementa sumarDuracionTotalRecursivo() sin bucles, apoyándote en un método auxiliar
+privado con índice (int i), comentando caso base y caso recursivo.
+
+EJERCICIO 7 (Recursividad suma condicional con auxiliar - Playlist)
+Implementa sumarReproduccionesFavoritasRecursivo() sin bucles, sumando solo las
+reproducciones de canciones favoritas mediante un auxiliar privado con índice (int i).
+
+EJERCICIO 8 (Mayor racha creciente con bucles anidados - Playlist)
+Implementa mayorRachaReproduccionesCreciente() usando BUCLES ANIDADOS y break cuando
+se rompa la condición estrictamente creciente (>). Vacía -> 0; una canción -> 1.
+
+EJERCICIO 9 (Mayor racha condicional compleja con bucles anidados - Playlist)
+Implementa mayorRachaFavoritasSinBajarDuracion() usando bucles anidados y break:
+devuelve la longitud de la racha consecutiva más larga donde todas sean favoritas Y
+la duración sea >= que la canción anterior de la racha. Sin favoritas -> 0.
+
+EJERCICIO 10 (English - classic for checking i-1 and i+1)
+Implement firstLocalMinimumByPlays() returning the first song whose play count is
+strictly lower than both the previous (i-1) and the next (i+1) song. Use English
+variable names, classic for (i = 1; i < size - 1; i++), and break when found.
+Return null if none exists or if fewer than 3 songs.

@@ -1,0 +1,50 @@
+================================================================================
+GUÍA PRÁCTICA DE EXAMEN UD3 - POO Y ESTRUCTURAS DE CONTROL (Libro y Biblioteca)
+================================================================================
+
+PREGUNTA 1. Estructura básica de clase y objeto (Clase Libro, paquete tipos)
+Crea la clase Libro con los atributos privados: String isbn (final), String titulo,
+Integer paginas, Integer paginasLeidas y Boolean prestado.
+- Constructor completo y constructor reducido (isbn, titulo, paginas) usando this(...),
+  iniciando paginasLeidas = 0 y prestado = false.
+- Getters de todos los atributos y setter únicamente para titulo.
+- Métodos básicos: leer(Integer numPaginas) (solo suma si > 0 y no está prestado,
+  sin superar paginas), prestar(), devolver(), getPorcentajeLeido() (derivado) y
+  estaTerminado() (derivado).
+- Sobrescribe toString(), hashCode() y equals(Object obj) usando solo isbn.
+
+PREGUNTA 2. Clase con métodos y bucles: gestión básica (Clase Biblioteca, paquete tipos)
+Atributos privados: String nombre (final) y List<Libro> libros.
+- Constructor que recibe nombre e inicializa la lista vacía.
+- getNombre() y getLibros() devolviendo una copia defensiva.
+- buscarLibro(String isbn) usando equals y break (devuelve null si no existe o es null).
+- agregarLibro(Libro libro) evitando null y duplicados por ISBN.
+- eliminarLibro(String isbn) usando for clásico y break.
+- contarLibros(), obtenerDisponibles() y totalPaginas().
+
+PREGUNTA 3. Clase con métodos y bucles: consultas avanzadas (Biblioteca)
+- obtenerLibrosLargos(Integer minimoPaginas).
+- existeLibroSinLeerConMasDe(Integer umbral) usando break al encontrar el primero.
+- buscarIndicePorTitulo(String titulo) usando for clásico, equalsIgnoreCase y break.
+- mediaPaginas() evitando división por cero.
+- contarParejasQueSuman(Integer objetivoPaginas) evitando auto-parejas y duplicados.
+
+PREGUNTA 4 (ENGLISH). First local minimum (classic for: i = 1; i < size - 1)
+In Biblioteca, implement public Libro firstLocalMinimum() returning the first book
+with strictly fewer pages than both the previous and the next book. Use English
+local variable names and break as soon as it is found. Return null if none exists
+or if there are fewer than 3 books.
+
+PREGUNTA 5. Recursividad de suma con método auxiliar privado
+Implementa public Integer sumarPaginasLeidasRecursivo() sin bucles, apoyándote en
+un método privado recursivo con índice (int i).
+
+PREGUNTA 6. Mayor/máxima racha con bucles anidados (+ complicado)
+- mayorRachaCrecienteAnidada(): longitud de la racha consecutiva más larga donde
+  paginas crece estrictamente (>), usando bucles anidados y break al romperse la racha.
+- mayorRachaDisponiblesCreciente(): variante más compleja donde todos los libros de
+  la racha deben estar disponibles (!prestado) y ser estrictamente crecientes.
+
+PREGUNTA 7. Pregunta de mínimos
+- libroConMenosPaginas(): mínimo simple (empate -> primero, vacía -> null).
+- libroDisponibleMasCorto(): mínimo condicional solo entre libros no prestados.
