@@ -2,7 +2,7 @@ package tipos;
 
 import java.util.Objects;
 
-/**
+/*
  * PREGUNTA 1 (Estructura básica de clase y objeto).
  * Representa un libro dentro de una biblioteca.
  *
@@ -24,7 +24,7 @@ public class Libro {
 	private Integer paginasLeidas;
 	private Boolean prestado;
 
-	/**
+	/*
 	 * Constructor completo: inicializa todos los atributos del libro.
 	 * Usamos this.atributo para distinguir el atributo del parámetro.
 	 */
@@ -36,7 +36,7 @@ public class Libro {
 		this.prestado = prestado;
 	}
 
-	/**
+	/*
 	 * Constructor reducido (sobrecarga): crea un libro nuevo sin leer y disponible.
 	 * Llama al constructor completo mediante this(...) como primera instrucción
 	 * para no duplicar las asignaciones.
@@ -75,7 +75,7 @@ public class Libro {
 
 	// ---- Métodos básicos de negocio (comportamiento) ----
 
-	/**
+	/*
 	 * Avanza la lectura del libro solo si el número de páginas es positivo
 	 * y el libro NO está prestado. Si se pasa del total, se queda en el máximo.
 	 */
@@ -89,21 +89,21 @@ public class Libro {
 		}
 	}
 
-	/**
+	/*
 	 * Marca el libro como prestado.
 	 */
 	public void prestar() {
 		prestado = true;
 	}
 
-	/**
+	/*
 	 * Marca el libro como devuelto (disponible).
 	 */
 	public void devolver() {
 		prestado = false;
 	}
 
-	/**
+	/*
 	 * Propiedad derivada: calcula el porcentaje leído sin almacenarlo en un atributo.
 	 * Multiplicamos por 100.0 (double) para evitar división entera truncada.
 	 */
@@ -115,7 +115,7 @@ public class Libro {
 		return res;
 	}
 
-	/**
+	/*
 	 * Propiedad derivada: indica si el libro se ha terminado de leer.
 	 * Usamos .equals(...) y no == porque paginas y paginasLeidas son Integer (objetos).
 	 */

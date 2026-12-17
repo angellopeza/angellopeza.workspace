@@ -1,0 +1,76 @@
+========================================================================
+ÍNDICE MAESTRO DE EJERCICIOS Y MÉTODOS CLAVE — EXAMEN UD3 POO (1.º DAM)
+========================================================================
+
+------------------------------------------------------------------------
+1. ESTRUCTURA BÁSICA DE CLASE ENTIDAD (atributos, constructores,
+   getters/setters, derivadas, toString, equals, hashCode)
+------------------------------------------------------------------------
+- Libro (modelo completo):      GuiaExamenUD3_POO.src.tipos.Libro
+- Cancion (modelo completo):    Practica10EjerciciosUD3.src.tipos.Cancion
+- Videojuego (tu simulacro):    UD03_Simulacro.src.tipos.Videojuego
+
+------------------------------------------------------------------------
+2. GESTIÓN DE LISTAS (añadir sin duplicados, buscar, eliminar, copia)
+------------------------------------------------------------------------
+- Copia defensiva ArrayList:    GuiaExamenUD3_POO.src.tipos.Biblioteca.getLibros()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.getCanciones()
+- Buscar por código con break:  GuiaExamenUD3_POO.src.tipos.Biblioteca.buscarLibro(String)
+                                Practica10EjerciciosUD3.src.tipos.Playlist.buscarCancion(String)
+- Agregar sin null/duplicados:  GuiaExamenUD3_POO.src.tipos.Biblioteca.agregarLibro(Libro)
+                                Practica10EjerciciosUD3.src.tipos.Playlist.agregarCancion(Cancion)
+- Eliminar con for y break:     GuiaExamenUD3_POO.src.tipos.Biblioteca.eliminarLibro(String)
+                                Practica10EjerciciosUD3.src.tipos.Playlist.eliminarCancion(String)
+
+------------------------------------------------------------------------
+3. CONSULTAS CON BUCLES, FILTROS, MEDIAS Y PAREJAS
+------------------------------------------------------------------------
+- Filtrar en nueva lista:       GuiaExamenUD3_POO.src.tipos.Biblioteca.obtenerDisponibles()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.obtenerFavoritas()
+- Existe elemento (break):      GuiaExamenUD3_POO.src.tipos.Biblioteca.existeLibroSinLeerConMasDe(int)
+                                Practica10EjerciciosUD3.src.tipos.Playlist.hayCancionDeMasDe(Integer)
+- Media protegiendo /0:         GuiaExamenUD3_POO.src.tipos.Biblioteca.mediaPaginas()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.duracionMediaSegundos()
+- Parejas sin repetir (j=i+1):  GuiaExamenUD3_POO.src.tipos.Biblioteca.contarParejasQueSuman(int)
+                                Practica10EjerciciosUD3.src.tipos.Playlist.contarParejasConDuracion(Integer)
+
+------------------------------------------------------------------------
+4. MÍNIMOS Y MÁXIMOS (global y condicional)
+------------------------------------------------------------------------
+- Mínimo global:                GuiaExamenUD3_POO.src.tipos.Biblioteca.libroConMenosPaginas()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.cancionMasCorta()
+- Mínimo condicional:           GuiaExamenUD3_POO.src.tipos.Biblioteca.libroDisponibleMasCorto()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.cancionFavoritaMenosReproducida()
+- Máximo global:                UD03_Simulacro.src.tipos.Ludoteca.masJugado()
+
+------------------------------------------------------------------------
+5. RECURSIVIDAD DE SUMA (con método auxiliar privado e índice i)
+------------------------------------------------------------------------
+- Suma total recursiva:         GuiaExamenUD3_POO.src.tipos.Biblioteca.sumarPaginasLeidasRecursivo()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.sumarDuracionTotalRecursivo()
+- Suma condicional recursiva:   Practica10EjerciciosUD3.src.tipos.Playlist.sumarReproduccionesFavoritasRecursivo()
+- Contar recursivo (simulacro): UD03_Simulacro.src.tipos.Ludoteca.contarCompletadosRecursivo()
+
+------------------------------------------------------------------------
+6. MAYOR / MÁXIMA RACHA (bucles anidados y break)
+------------------------------------------------------------------------
+- Racha creciente anidada:      GuiaExamenUD3_POO.src.tipos.Biblioteca.mayorRachaCrecienteAnidada()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.mayorRachaReproduccionesCreciente()
+- Racha condicional compleja:   GuiaExamenUD3_POO.src.tipos.Biblioteca.mayorRachaDisponiblesCreciente()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.mayorRachaFavoritasSinBajarDuracion()
+
+------------------------------------------------------------------------
+7. INGLÉS — FOR CLÁSICO MIRANDO ANTERIOR Y SIGUIENTE (i=1; i<size()-1)
+------------------------------------------------------------------------
+- First local minimum (valle):  GuiaExamenUD3_POO.src.tipos.Biblioteca.firstLocalMinimum()
+                                Practica10EjerciciosUD3.src.tipos.Playlist.firstLocalMinimumByPlays()
+- First local maximum (pico):   UD03_Simulacro.src.tipos.Ludoteca.firstLocalMaximum()
+
+------------------------------------------------------------------------
+8. 5 ACTIVIDADES INÉDITAS NUEVAS (archivo: Actividades_Extra_5.java)
+------------------------------------------------------------------------
+- Ventana deslizante (suma):    ActividadesExtra5.primeraVentanaObjetivo(List<Integer>, int, int)
+- Alternancia alto/bajo (EN):   ActividadesExtra5.alternatesThreshold(List<Double>, double)
+- Casi creciente (<=1 ruptura): ActividadesExtra5.esCasiCreciente(List<Integer>)
+- Máximo recursivo (auxiliar):  ActividadesExtra5.maximoRecursivo(List<Integer>)
+- Eliminar duplicados en sitio: ActividadesExtra5.eliminarValoresRepetidos(List<Integer>)

@@ -45,46 +45,46 @@ public class TestGuiaExamen {
 		// PRUEBAS PREGUNTA 2: Gestión básica y bucles con break
 		// =====================================================================
 		System.out.println("\n=== PREGUNTA 2: Gestión básica ===");
-		Biblioteca bib = new Biblioteca("Biblioteca Nervión");
-		System.out.println("Añadir l1: " + bib.agregarLibro(l1) + " (esperado: true)");
-		System.out.println("Añadir l2: " + bib.agregarLibro(l2) + " (esperado: true)");
-		System.out.println("Añadir l3: " + bib.agregarLibro(l3) + " (esperado: true)");
-		System.out.println("Añadir l4: " + bib.agregarLibro(l4) + " (esperado: true)");
-		System.out.println("Añadir duplicado l1Clon: " + bib.agregarLibro(l1Clon) + " (esperado: false)");
-		System.out.println("Añadir null: " + bib.agregarLibro(null) + " (esperado: false)");
-		System.out.println("Total libros: " + bib.contarLibros() + " (esperado: 4)");
-		System.out.println("Buscar ISBN-02: " + bib.buscarLibro("ISBN-02").getTitulo() + " (esperado: Cien años)");
-		System.out.println("Buscar ISBN-99: " + bib.buscarLibro("ISBN-99") + " (esperado: null)");
-		System.out.println("Buscar null: " + bib.buscarLibro(null) + " (esperado: null)");
-		System.out.println("Disponibles: " + bib.obtenerDisponibles().size() + " (esperado: 3)");
-		System.out.println("Total páginas: " + bib.totalPaginas() + " (esperado: 1700)");
+		Biblioteca b1 = new Biblioteca("Biblioteca Nervión");
+		System.out.println("Añadir l1: " + b1.agregarLibro(l1) + " (esperado: true)");
+		System.out.println("Añadir l2: " + b1.agregarLibro(l2) + " (esperado: true)");
+		System.out.println("Añadir l3: " + b1.agregarLibro(l3) + " (esperado: true)");
+		System.out.println("Añadir l4: " + b1.agregarLibro(l4) + " (esperado: true)");
+		System.out.println("Añadir duplicado l1Clon: " + b1.agregarLibro(l1Clon) + " (esperado: false)");
+		System.out.println("Añadir null: " + b1.agregarLibro(null) + " (esperado: false)");
+		System.out.println("Total libros: " + b1.contarLibros() + " (esperado: 4)");
+		System.out.println("Buscar ISBN-02: " + b1.buscarLibro("ISBN-02").getTitulo() + " (esperado: Cien años)");
+		System.out.println("Buscar ISBN-99: " + b1.buscarLibro("ISBN-99") + " (esperado: null)");
+		System.out.println("Buscar null: " + b1.buscarLibro(null) + " (esperado: null)");
+		System.out.println("Disponibles: " + b1.obtenerDisponibles().size() + " (esperado: 3)");
+		System.out.println("Total páginas: " + b1.totalPaginas() + " (esperado: 1700)");
 
 		// Prueba de copia defensiva
-		bib.getLibros().clear();
-		System.out.println("Tras clear() externo, siguen quedando: " + bib.contarLibros() + " (esperado: 4)");
+		b1.getLibros().clear();
+		System.out.println("Tras clear() externo, siguen quedando: " + b1.contarLibros() + " (esperado: 4)");
 
 		// =====================================================================
 		// PRUEBAS PREGUNTA 3: Consultas avanzadas y parejas
 		// =====================================================================
 		System.out.println("\n=== PREGUNTA 3: Consultas y parejas ===");
-		System.out.println("Libros >= 400 págs: " + bib.obtenerLibrosLargos(400).size() + " (esperado: 3)");
-		System.out.println("¿Sin leer > 100 págs?: " + bib.existeLibroSinLeerConMasDe(100) + " (esperado: false)");
-		bib.agregarLibro(new Libro("ISBN-05", "La Fundación", 300));
-		System.out.println("¿Sin leer > 250 págs?: " + bib.existeLibroSinLeerConMasDe(250) + " (esperado: true)");
-		System.out.println("Índice de 'ficciones': " + bib.buscarIndicePorTitulo("ficciones") + " (esperado: 2)");
-		System.out.println("Índice de 'No existe': " + bib.buscarIndicePorTitulo("No existe") + " (esperado: -1)");
-		System.out.println("Media páginas: " + bib.mediaPaginas() + " (esperado: 400.0)");
+		System.out.println("Libros >= 400 págs: " + b1.obtenerLibrosLargos(400).size() + " (esperado: 3)");
+		System.out.println("¿Sin leer > 100 págs?: " + b1.existeLibroSinLeerConMasDe(100) + " (esperado: false)");
+		b1.agregarLibro(new Libro("ISBN-05", "La Fundación", 300));
+		System.out.println("¿Sin leer > 250 págs?: " + b1.existeLibroSinLeerConMasDe(250) + " (esperado: true)");
+		System.out.println("Índice de 'ficciones': " + b1.buscarIndicePorTitulo("ficciones") + " (esperado: 2)");
+		System.out.println("Índice de 'No existe': " + b1.buscarIndicePorTitulo("No existe") + " (esperado: -1)");
+		System.out.println("Media páginas: " + b1.mediaPaginas() + " (esperado: 400.0)");
 		// Páginas actuales: [500, 400, 200, 600, 300] -> suman 900: (500+400) y (600+300) = 2 parejas
-		System.out.println("Parejas que suman 900: " + bib.contarParejasQueSuman(900) + " (esperado: 2)");
-		System.out.println("Eliminar ISBN-05: " + bib.eliminarLibro("ISBN-05") + " (esperado: true)");
-		System.out.println("Eliminar ISBN-05 otra vez: " + bib.eliminarLibro("ISBN-05") + " (esperado: false)");
+		System.out.println("Parejas que suman 900: " + b1.contarParejasQueSuman(900) + " (esperado: 2)");
+		System.out.println("Eliminar ISBN-05: " + b1.eliminarLibro("ISBN-05") + " (esperado: true)");
+		System.out.println("Eliminar ISBN-05 otra vez: " + b1.eliminarLibro("ISBN-05") + " (esperado: false)");
 
 		// =====================================================================
 		// PRUEBAS PREGUNTA 4 (ENGLISH): firstLocalMinimum()
 		// =====================================================================
 		System.out.println("\n=== PREGUNTA 4 (EN): firstLocalMinimum ===");
 		// Páginas actuales: [500, 400, 200, 600] -> 200 < 400 y 200 < 600 -> Ficciones (ISBN-03)
-		System.out.println("Valle en bib: " + bib.firstLocalMinimum().getTitulo() + " (esperado: Ficciones)");
+		System.out.println("Valle en bib: " + b1.firstLocalMinimum().getTitulo() + " (esperado: Ficciones)");
 
 		Biblioteca sinValle = new Biblioteca("Sin Valle");
 		sinValle.agregarLibro(new Libro("A1", "Uno", 100));
@@ -109,7 +109,7 @@ public class TestGuiaExamen {
 		// =====================================================================
 		System.out.println("\n=== PREGUNTA 5: Recursividad suma ===");
 		// Páginas leídas en bib: 500 + 100 + 200 + 60 = 860
-		System.out.println("Suma leídas en bib: " + bib.sumarPaginasLeidasRecursivo() + " (esperado: 860)");
+		System.out.println("Suma leídas en bib: " + b1.sumarPaginasLeidasRecursivo() + " (esperado: 860)");
 		Biblioteca vacia = new Biblioteca("Vacía");
 		System.out.println("Suma leídas en vacía: " + vacia.sumarPaginasLeidasRecursivo() + " (esperado: 0)");
 

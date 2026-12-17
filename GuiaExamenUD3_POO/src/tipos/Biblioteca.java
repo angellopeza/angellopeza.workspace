@@ -3,7 +3,7 @@ package tipos;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * Clase contenedora que agrupa objetos Libro (relación TIENE-UN).
  * Incluye ejercicios resueltos y comentados de:
  * - Pregunta 2: gestión básica y bucles con break.
@@ -32,7 +32,7 @@ public class Biblioteca {
 		return nombre;
 	}
 
-	/**
+	/*
 	 * Copia defensiva superficial: devolver new ArrayList<>(libros) evita que
 	 * desde fuera puedan hacer biblioteca.getLibros().clear() o .add(...)
 	 * y corromper la lista interna de la biblioteca.
@@ -45,7 +45,7 @@ public class Biblioteca {
 	// PREGUNTA 2: Clase con métodos y bucles (gestión básica de la colección)
 	// =========================================================================
 
-	/**
+	/*
 	 * Busca un libro por su ISBN. Devuelve null si isbn es null o no existe.
 	 * Usamos equals (no ==) para comparar String y break para dejar de recorrer
 	 * en cuanto encontramos el libro.
@@ -63,7 +63,7 @@ public class Biblioteca {
 		return res;
 	}
 
-	/**
+	/*
 	 * Añade un libro si no es null y no existe ya otro con el mismo ISBN.
 	 * Reutiliza buscarLibro para no repetir el bucle de búsqueda.
 	 */
@@ -76,7 +76,7 @@ public class Biblioteca {
 		return res;
 	}
 
-	/**
+	/*
 	 * Elimina el libro con el ISBN indicado.
 	 * Usamos for clásico con índice i (en lugar de for-each) porque modificar
 	 * una lista con remove() dentro de un for-each provoca ConcurrentModificationException.
