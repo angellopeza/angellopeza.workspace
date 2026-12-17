@@ -1,7 +1,5 @@
 package test;
 
-import java.util.List;
-
 import tipos.Coche;
 import tipos.Estado;
 import tipos.Taller;
